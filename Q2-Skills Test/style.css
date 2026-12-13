@@ -1,0 +1,91 @@
+body {
+    background:
+        linear-gradient(rgba(20, 45, 85, 0.25),
+                        rgba(20, 45, 85, 0.25)),
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdd09ZmtWiRGGBgpoh0gC1xs8QY_ehpAVqeAmBuPFoHw&s")
+        center/cover fixed no-repeat;
+
+        .navbar-brand img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    border-radius: 50%;
+    margin-right: 10px;
+    background: white;
+    padding: 2px;
+    
+    /* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Navbar */
+.navbar {
+    padding: 8px 15px;
+    background: #202329;
+}
+
+/* Navbar Brand */
+.navbar-brand {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Page Title */
+.page-title {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Enrollment Card Hover */
+.enrollment-card {
+    transition: 0.3s ease;
+}
+
+.enrollment-card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* Input Animation */
+.form-control,
+.form-select {
+    transition: 0.3s ease;
+}
+
+.form-control:hover,
+.form-select:hover {
+    border-color: #5655f5;
+}
+
+/* Submit Button */
+.submit-btn {
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.submit-btn:active {
+    transform: scale(0.96);
+}
+
+/* Footer */
+.footer {
+    letter-spacing: 0.5px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .page-title {
+        font-size: 20px;
+    }
+
+    .navbar-brand img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .enrollment-card {
+        padding: 15px;
+    }
+}

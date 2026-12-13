@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBMC Student Enrollment Form</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+
+    background:
+        linear-gradient(rgba(20, 45, 85, 0.25),
+                        rgba(20, 45, 85, 0.25)),
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdd09ZmtWiRGGBgpoh0gC1xs8QY_ehpAVqeAmBuPFoHw&s") center/cover fixed no-repeat;
+}
+
+        /* Navigation */
+        .navbar {
+            background: #202329;
+            min-height: 37px;
+            padding: 5px 12px;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-size: 10px;
+        }
+
+        .navbar-brand img {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .search-input {
+            width: 150px;
+            height: 27px;
+            font-size: 10px;
+        }
+
+        .search-btn {
+            height: 27px;
+            font-size: 10px;
+            padding: 2px 10px;
+            background: #5655f5;
+            border: none;
+        }
+
+        /* Main section */
+        .main-container {
+            max-width: 560px;
+            margin: auto;
+            padding: 25px 12px 15px;
+        }
+
+        .page-title {
+            color: white;
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 15px;
+            text-shadow: 1px 2px 4px #555;
+        }
+
+        .subtitle {
+            color: white;
+            text-align: center;
+            font-size: 9px;
+            margin-bottom: 12px;
+        }
+
+        /* Enrollment card */
+        .enrollment-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(5px);
+            border-radius: 4px;
+            padding: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+        }
+
+        .section-title {
+            font-size: 14px;
+            margin: 0 0 7px;
+            color: #333;
+        }
+
+        .form-label {
+            font-size: 8px;
+            margin-bottom: 3px;
+        }
+
+        .form-control,
+        .form-select {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            min-height: 29px;
+            padding: 5px 7px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #5655f5;
+            box-shadow: 0 0 0 2px rgba(86,85,245,.15);
+        }
+
+        .form-check {
+            min-height: 17px;
+            margin-bottom: 2px;
+        }
+
+        .form-check-input {
+            width: 12px;
+            height: 12px;
+            margin-top: 3px;
+        }
+
+        .form-check-label {
+            font-size: 9px;
+        }
+
+        .submit-btn {
+            background: #5655f5;
+            color: white;
+            font-size: 10px;
+            padding: 7px 15px;
+            border: none;
+            border-radius: 5px;
+            transition: .3s;
+        }
+
+        .submit-btn:hover {
+            background: #3736c9;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background: #172b54;
+            color: white;
+            text-align: center;
+            font-size: 8px;
+            padding: 5px;
+            margin-top: 22px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 576px) {
+            .main-container {
+                padding: 25px 15px;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .enrollment-card {
+                padding: 15px;
+            }
+
+            .search-input {
+                width: 110px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-dark">
+        <div class="container-fluid">
+
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc6hFISNICyjH_lZEW69ewPONzAuGG7zrPpKQlotVXk8hFQ-awK-pOhi8&s=10"
+                     alt="School Logo">
+                Enroll Now
+            </a>
+
+            <form class="d-flex gap-1" id="searchForm">
+                <input
+                    type="search"
+                    class="form-control search-input"
+                    id="searchInput"
+                    placeholder="Search"
+                >
+                <button class="btn btn-primary search-btn" type="submit">
+                    Search
+                </button>
+            </form>
+
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <h1 class="page-title">
+            OBMC Student Enrollment Form
+        </h1>
+
+        <p class="subtitle">
+            Fill out the form below to enroll for the upcoming school year.
+        </p>
+
+        <!-- Enrollment Form -->
+        <div class="enrollment-card">
+
+            <form id="enrollmentForm">
+
+                <!-- Student Information -->
+                <h2 class="section-title">Student Information</h2>
+
+                <div class="row g-2 mb-1">
+
+                    <div class="col-md-6">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-control"
+                               name="firstName"
+                               placeholder="Juan/Juana" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-control"
+                               name="lastName"
+                               placeholder="Dela Cruz" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Birth Date</label>
+                        <input type="date" class="form-control"
+                               name="birthDate" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Gender</label>
+                        <select class="form-select" name="gender" required>
+                            <option value="">Select...</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Grade Level</label>
+                        <select class="form-select" name="grade" required>
+                            <option value="">Select...</option>
+                            <option>Casa</option>
+                            <option>Primary</option>
+                            <option>Intermediate</option>
+                            <option>JHS</option>
+                            <option>SHS</option>
+                            
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Contact Details -->
+                <h2 class="section-title mt-2">Contact Details</h2>
+
+                <div class="mb-2">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control"
+                           name="email"
+                           placeholder="student@example.com" required>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Contact Number</label>
+                    <input type="tel" class="form-control"
+                           name="phone"
+                           placeholder="0912-345-6789"
+                           pattern="[0-9+\-\s()]{7,20}" required>
+                </div>
+
+                <!-- Other Information -->
+                <h2 class="section-title mt-2">Other Information</h2>
+
+                <label class="form-label d-block">
+                    Mode of Learning
+                </label>
+
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="radio"
+                           name="learningMode"
+                           id="online"
+                           value="Online" required>
+                    <label class="form-check-label" for="online">
+                        Online
+                    </label>
+                </div>
+
+                <div class="form-check mb-2">
+                    <input class="form-check-input"
+                           type="radio"
+                           name="learningMode"
+                           id="faceToFace"
+                           value="Face-to-Face">
+                    <label class="form-check-label" for="faceToFace">
+                        Face-to-Face
+                    </label>
+                </div>
+
+                <!-- Confirmation -->
+                <div class="form-check mt-2 mb-3">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="confirmation"
+                           required>
+                    <label class="form-check-label" for="confirmation">
+                        I confirm that the information provided is true and complete.
+                    </label>
+                </div>
+
+                <!-- Submit -->
+                <div class="text-center">
+                    <button type="submit" class="submit-btn">
+                        Submit Enrollment
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            © 2026 Student Enrollment Page | Aki Santiago | 9-Topaz
+        </footer>
+
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1"
+         aria-labelledby="successTitle" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="successTitle">
+                        Enrollment Successful!
+                    </h5>
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body text-center">
+                    <h2>🎉</h2>
+                    <p id="successMessage">
+                        Your enrollment form has been submitted!
+                    </p>
+                    <p class="text-muted small">
+                        Thank you for choosing OBMC!
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-primary"
+                            data-bs-dismiss="modal">
+                        Done
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Enrollment Form Submission
+        const form = document.getElementById("enrollmentForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const firstName = form.elements["firstName"].value;
+            const lastName = form.elements["lastName"].value;
+            const grade = form.elements["grade"].value;
+
+            document.getElementById("successMessage").textContent =
+                "Congratulations, " + firstName + " " + lastName +
+                "! Your enrollment request for " + grade +
+                " has been submitted successfully.";
+
+            const modal = new bootstrap.Modal(
+                document.getElementById("successModal")
+            );
+
+            modal.show();
+
+            form.reset();
+        });
+
+
+        // Search Functionality
+        document.getElementById("searchForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const searchValue = document
+                    .getElementById("searchInput")
+                    .value.trim().toLowerCase();
+
+                if (!searchValue) {
+                    alert("Please enter something to search.");
+                    return;
+                }
+
+                const sections = document.querySelectorAll(
+                    ".section-title"
+                );
+
+                let found = false;
+
+                sections.forEach(section => {
+
+                    if (section.textContent.toLowerCase()
+                        .includes(searchValue)) {
+
+                        section.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                        });
+
+                        found = true;
+                    }
+                });
+
+                if (!found) {
+                    alert("No matching section found!");
+                }
+            });
+
+
+        // Prevent future birth dates
+        const birthDate = document.querySelector(
+            'input[name="birthDate"]'
+        );
+
+        const today = new Date();
+        const localToday = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        birthDate.max = localToday;
+
+    </script>
+
+</body>
+</html>
